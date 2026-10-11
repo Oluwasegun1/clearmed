@@ -3,9 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "NEXTAUTH_URL=http://localhost:3001 next dev --turbopack -p 3001",
-    "build": "next build --turbopack",
-    "start": "next start -p 3001",
+    "dev": "node init && NEXTAUTH_URL=http://localhost:3001 next dev --turbopack -p 3001",
+    "build": "node init && prisma generate && next build --turbopack",
+    "vercel-build": "prisma generate && prisma migrate deploy && next build --turbopack",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "start": "node init && next start -p 3001",
     "lint": "eslint",
     "postinstall": "prisma generate",
     "db:seed": "prisma db seed"
